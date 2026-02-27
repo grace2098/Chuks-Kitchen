@@ -30,14 +30,14 @@ const login2 = document.querySelector(".login2")
   hamburger.addEventListener("click", function () {
   mobilenav.classList.toggle("active");
 });
-  // Get current user
+ 
   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
  document.querySelector(".login").addEventListener("click", function() {
       window.location.href = "/pages/signin.html";
   });
   if (currentUser && currentUser.cart.length > 0) {
     listSection.style.display = "block";
-    ordersList.innerHTML = ""; // clear any default
+    ordersList.innerHTML = ""; 
 
     currentUser.cart.forEach((item) => {
       const li = document.createElement("li");
@@ -63,7 +63,7 @@ const login2 = document.querySelector(".login2")
 
       ordersList.appendChild(li);
 
-      // Handle plus, minus, remove buttons
+
       const plusBtn = li.querySelector(".plus");
       const minusBtn = li.querySelector(".minus");
       const removeBtn = li.querySelector(".remove");
@@ -88,12 +88,11 @@ const login2 = document.querySelector(".login2")
       });
     });
 
-    // Save updated cart
+  
     function updateCart() {
-      // Update localStorage for currentUser
+      
       localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
-      // Update in users array
       let users = JSON.parse(localStorage.getItem("users")) || [];
       const userIndex = users.findIndex((u) => u.id === currentUser.id);
       users[userIndex] = currentUser;
@@ -101,7 +100,7 @@ const login2 = document.querySelector(".login2")
     }
   } else {
     ordersList.innerHTML = "<p>Your cart is empty</p>";
-    // listSection.style.display = "none";
+
   }
 
   let deliverySelected = false;
@@ -110,7 +109,7 @@ const login2 = document.querySelector(".login2")
   const SERVICE_FEE = 200;
   const TAX = 0;
 
-  // 🧠 CALCULATE SUBTOTAL
+ 
   function calculateSubtotal() {
     const items = document.querySelectorAll("#orders li");
     let subtotal = 0;
@@ -126,7 +125,7 @@ const login2 = document.querySelector(".login2")
     return subtotal;
   }
 
-  // 🧠 UPDATE TOTALS
+
   function updateTotals() {
     const subtotal = calculateSubtotal();
     const total = subtotal + DELIVERY_FEE + SERVICE_FEE + TAX;
@@ -139,7 +138,6 @@ const login2 = document.querySelector(".login2")
 
   updateTotals();
 
-  // ➕ PLUS BUTTON
   document.addEventListener("click", function (e) {
     if (e.target.closest(".plus")) {
       const qtyEl = e.target.closest(".amt").querySelector("h2");
@@ -148,7 +146,7 @@ const login2 = document.querySelector(".login2")
     }
   });
 
-  // ➖ MINUS BUTTON
+
   document.addEventListener("click", function (e) {
     if (e.target.closest(".minus")) {
       const qtyEl = e.target.closest(".amt").querySelector("h2");
@@ -161,7 +159,6 @@ const login2 = document.querySelector(".login2")
     }
   });
 
-  // ❌ REMOVE ITEM
   document.addEventListener("click", function (e) {
     if (e.target.closest(".remove")) {
       e.target.closest("li").remove();
@@ -185,12 +182,12 @@ const login2 = document.querySelector(".login2")
   error.textContent = message;
 }
 
-// Clear error
+
 function clearError(container) {
   const error = container.querySelector(".error-message");
   if (error) error.remove();
 }
-  // 🧾 PAY → OPEN ORDER SUMMARY
+
   payBtn.addEventListener("click", function () {
      clearError(listSection);
     const items = document.querySelectorAll("#orders li");
@@ -203,7 +200,6 @@ function clearError(container) {
     orderModal.style.display = "flex";
   });
 
-  // 🚚 DELIVERY SELECT
   deliveryBtn.addEventListener("click", function () {
     deliverySelected = true;
 
@@ -211,13 +207,12 @@ function clearError(container) {
     deliveryDetails.style.display = "flex";
   });
 
-  // 🧾 CHECKOUT
+
   checkoutBtn.addEventListener("click", function () {
     orderModal.style.display = "none";
     paymentModal.style.display = "flex";
   });
 
-  // 📦 SUBMIT DELIVERY DETAILS
   submitDelivery.addEventListener("click", function () {
       clearError(maindetails);
       const time = document.getElementById("time");
@@ -225,7 +220,7 @@ function clearError(container) {
   const address = document.querySelector(".address");
   // const instruction = document.querySelector(".instruction");
 
-  //  clearError(); 
+
 
   if (!time.value.trim() || !phone.value.trim() || !address.value.trim()) {
     showError("Please fill in all delivery details.", maindetails)
@@ -241,7 +236,7 @@ function clearError(container) {
   });
 
 
-  // 💳 FINAL PAY
+
   tpBtn.addEventListener("click", function () {
     clearError(mainpayment);
 
@@ -266,28 +261,23 @@ function clearError(container) {
     return;
   }
 
-    // ✅ CLEAR CART
     currentUser.cart = [];
 
-    // Update currentUser in localStorage
+ 
     localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
-    // Update users array
     let users = JSON.parse(localStorage.getItem("users")) || [];
     const userIndex = users.findIndex((u) => u.id === currentUser.id);
     users[userIndex] = currentUser;
     localStorage.setItem("users", JSON.stringify(users));
 
-    // Clear UI list
     ordersList.innerHTML = "";
     listSection.style.display = "none";
 
-    // Reset totals
     subtotalEl.textContent = "#0";
     totalEl.textContent = "#0";
     tpBtn.textContent = "Pay #0";
 
-    // Show order placed
     paymentModal.style.display = "none";
     orderPlaced.style.display = "flex";
   });

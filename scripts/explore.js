@@ -19,35 +19,24 @@ const login2 = document.querySelector(".login2")
 specialCards.forEach(card => {
 
   card.addEventListener("click", function (e) {
-
-    // Prevent modal opening if cart button is clicked
     if (e.target.closest(".cart")) return;
-
-    // Get data (prefer dataset first)
     const image = card.dataset.img || card.querySelector("img").src;
     const title = card.dataset.title || card.querySelector("h4").textContent;
     const description = card.dataset.description || card.querySelector(".specialwriting p").textContent;
     const price = card.dataset.price || card.querySelector(".value").textContent;
-
-    // Inject into modal
     modalImage.src = image;
     modalTitle.textContent = title;
     modalDescription.textContent = description;
     modalPrice.textContent = price;
-
-    // Show modal
     modal.classList.add("active");
     container.style.display = "none";
   });
 });
-
-// Close modal when clicking X
 closeModal.addEventListener("click", function () {
   modal.classList.remove("active");
   container.style.display = "flex";
 });
 
-// Close when clicking outside modal
 modal.addEventListener("click", function (e) {
   if (e.target === modal) {
     modal.classList.remove("active");
@@ -61,7 +50,7 @@ const cartButtons = document.querySelectorAll(".cart");
 cartButtons.forEach(button => {
   button.addEventListener("click", function (e) {
 
-    e.stopPropagation(); // prevents card click events
+    e.stopPropagation(); 
 
     const card = button.closest(".specials");
 
@@ -89,7 +78,6 @@ cartButtons.forEach(button => {
 
     currentUser.cart = currentUser.cart || [];
 
-    // Check if item already exists
     const existingItem = currentUser.cart.find(i => i.name === title);
 
     if (existingItem) {
@@ -100,7 +88,7 @@ cartButtons.forEach(button => {
 
     localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
-    // update users array too
+
     let users = JSON.parse(localStorage.getItem("users")) || [];
     const userIndex = users.findIndex(u => u.id === currentUser.id);
     users[userIndex] = currentUser;

@@ -22,37 +22,33 @@ const login2 = document.querySelector(".login2")
       window.location.href = "/pages/explore.html";
     });
   });
-  // Get all specials and modal elements
 
-// Loop through each special card
+
+
 specialCards.forEach(card => {
   card.addEventListener("click", function () {
 
-    // Get info from clicked card
     const image = card.querySelector("img").src;
     const title = card.querySelector("h4").textContent;
     const description = card.querySelector("p").textContent;
     const price = card.querySelector(".value").textContent;
 
-    // Inject into modal
     modalImage.src = image;
     modalTitle.textContent = title;
     modalDescription.textContent = description;
     modalPrice.textContent = price;
 
-    // Show modal
     modal.classList.add("active");
     container.style.display = "none";
   });
 });
 
-// Close modal when clicking X
+
 closeModal.addEventListener("click", function () {
   modal.classList.remove("active");
   container.style.display = "flex";
 });
 
-// Close when clicking outside modal content
 modal.addEventListener("click", function (e) {
   if (e.target === modal) {
     modal.classList.remove("active");
@@ -67,7 +63,7 @@ const cartButtons = document.querySelectorAll(".cart");
 cartButtons.forEach(button => {
   button.addEventListener("click", function (e) {
 
-    e.stopPropagation(); // prevents card click events
+    e.stopPropagation(); 
 
     const card = button.closest(".specials");
 
@@ -95,7 +91,6 @@ cartButtons.forEach(button => {
 
     currentUser.cart = currentUser.cart || [];
 
-    // Check if item already exists
     const existingItem = currentUser.cart.find(i => i.name === title);
 
     if (existingItem) {
@@ -106,7 +101,7 @@ cartButtons.forEach(button => {
 
     localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
-    // update users array too
+
     let users = JSON.parse(localStorage.getItem("users")) || [];
     const userIndex = users.findIndex(u => u.id === currentUser.id);
     users[userIndex] = currentUser;

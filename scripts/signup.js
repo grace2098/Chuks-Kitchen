@@ -1,4 +1,4 @@
-// Get elements
+
 const emailInput = document.getElementById("emailsignup");
 const phoneInput = document.getElementById("phonesignup");
 const passwordInput = document.getElementById("passwordsignup");
@@ -6,7 +6,6 @@ const confirmInput = document.getElementById("confirm");
 const signupBtn = document.querySelector(".contbtn");
 const termsCheckbox = document.querySelector(".terms input");
 
-// Show error
 function showError(message) {
     let error = document.querySelector(".error-message");
 
@@ -22,13 +21,11 @@ function showError(message) {
     error.textContent = message;
 }
 
-// Clear error
 function clearError() {
     const error = document.querySelector(".error-message");
     if (error) error.remove();
 }
 
-// Signup function
 signupBtn.addEventListener("click", function () {
 
     clearError();
@@ -38,7 +35,6 @@ signupBtn.addEventListener("click", function () {
     const password = passwordInput.value.trim();
     const confirmPassword = confirmInput.value.trim();
 
-    // Validation
     if (!email || !phone || !password || !confirmPassword) {
         showError("All fields are required.");
         return;
@@ -59,10 +55,8 @@ signupBtn.addEventListener("click", function () {
         return;
     }
 
-    // Get existing users
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Check if email already exists
     const userExists = users.some(user => user.email === email);
 
     if (userExists) {
@@ -70,7 +64,6 @@ signupBtn.addEventListener("click", function () {
         return;
     }
 
-    // Create new user
     const newUser = {
         id: Date.now(),
         email: email,
@@ -81,11 +74,9 @@ signupBtn.addEventListener("click", function () {
 
     users.push(newUser);
 
-    // Save to localStorage
+
     localStorage.setItem("users", JSON.stringify(users));
 
     alert("Account created successfully!");
-
-    // Redirect to login
     window.location.href = "/pages/signin.html";
 });

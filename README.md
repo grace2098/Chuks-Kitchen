@@ -5,7 +5,7 @@ Chuks Kitchen is a responsive multi-page food ordering web application built usi
 
 
 Live Demo
-[]
+[https://chuks-kitchen-two.vercel.app/]
 
 
 Features
